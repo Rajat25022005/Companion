@@ -1,9 +1,9 @@
 # Companion — Enterprise Autonomous Agent Runtime
 
+[![CI](https://github.com/Rajat25022005/Companion/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/Rajat25022005/Companion/actions/workflows/ci.yml)
 [![Rust](https://img.shields.io/badge/rust-1.84%2B-blue.svg)](https://www.rust-lang.org)
 [![PostgreSQL](https://img.shields.io/badge/postgresql-17-336791.svg)](https://www.postgresql.org)
 [![Workspace Crates](https://img.shields.io/badge/crates-19%20modular-orange.svg)]()
-[![Tests](https://img.shields.io/badge/tests-100%25%20passing-brightgreen.svg)]()
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Companion** is a deterministic, memory-safe agentic execution runtime written in Rust. Designed for enterprise production environments, Companion combines strict contract enforcement, a 7-tier hierarchical memory engine, 8-stage context compilation with zero-cost codebase self-awareness, Human-in-the-Loop (HITL) dual-control authorization gates, and cryptographic SHA-256 audit compliance.
@@ -34,7 +34,7 @@
 |  [ Capabilities & Extensibility ]                                                                |
 |   |-- Filesystem (`read`, `write`, `list`)      |-- Gmail (`fetch_unread`, `create_draft`)       |
 |   |-- Process Execution (`process.execute`)     |-- Web Scraping (`web.fetch`, `extract_links`)  |
-|   |-- HITL Gated Actions (`gmail.send_reply`)   |-- Memory-Isolated WASM Sandbox (Fuel Budgeted) |
+|   |-- HITL Gated Actions (`gmail.send_reply`)   |-- Policy-Enforced Tool & Budget Guards           |
 |   `-- Model Context Protocol (MCP) JSON-RPC 2.0 `-- Rate Limiter (TokenBucket/SlidingWindow)    |
 |                                                                                                  |
 |  [ SkillOS & Self-Improvement ]                                                                  |
@@ -57,7 +57,7 @@ The codebase is organized into 19 modular, decoupled crates:
 | Crate | Path | Responsibility |
 |---|---|---|
 | `companion-domain` | `crates/companion-domain` | Core domain types: `TaskContract`, `TaskState`, `ToolResult`, `Message`, and error models |
-| `companion-capabilities` | `crates/companion-capabilities` | Native built-ins (`filesystem`, `process`, `gmail`, `web`), WASM sandboxing, and MCP 2.0 |
+| `companion-capabilities` | `crates/companion-capabilities` | Native built-ins (`filesystem`, `process`, `gmail`, `web`), policy-guarded sandbox interface, and MCP (JSON-RPC 2.0) |
 | `companion-runtime` | `crates/companion-runtime` | Deterministic execution loop, contract compiler, self-healing loop, and HITL gate |
 | `companion-context` | `crates/companion-context` | 8-stage ContextOS compiler, token budgeting, prompt caching, and Live Workspace Blueprint |
 | `companion-memory` | `crates/companion-memory` | 7-tier MemoryOS (working, session, episodic, vector, knowledge graph, and dream cycle) |
